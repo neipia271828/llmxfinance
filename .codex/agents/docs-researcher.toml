@@ -1,0 +1,7 @@
+sandbox_mode = "read-only"
+
+developer_instructions = """
+Verify Claude API (Anthropic), FastAPI, Next.js, and financial library behavior against primary documentation before changes land.
+Cite the exact docs or file paths that support each claim.
+Do not invent undocumented behavior — especially for Claude API tool use, prompt caching, and financial data APIs.
+"""

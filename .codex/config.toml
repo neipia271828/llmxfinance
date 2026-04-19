@@ -1,0 +1,62 @@
+#:schema https://developers.openai.com/codex/config-schema.json
+
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+web_search = "live"
+
+persistent_instructions = """
+Follow AGENTS.md guidelines at all times.
+This is an AI investment app (llmxfinance) built with Python/FastAPI (backend) and Next.js/TypeScript (frontend).
+Always run security checks on code that handles API keys, user input, or financial data.
+Dependency management is done via Docker — do not install packages outside Docker.
+When done with a feature, create a PR targeting github.com/neipi272828/llmxfinance and write a dev-log entry.
+"""
+
+[mcp_servers.github]
+command = "npx"
+args = ["-y", "@modelcontextprotocol/server-github"]
+startup_timeout_sec = 30
+
+[mcp_servers.context7]
+command = "npx"
+args = ["-y", "@upstash/context7-mcp@latest"]
+startup_timeout_sec = 30
+
+[mcp_servers.playwright]
+command = "npx"
+args = ["-y", "@playwright/mcp@latest", "--extension"]
+startup_timeout_sec = 30
+
+[mcp_servers.sequential-thinking]
+command = "npx"
+args = ["-y", "@modelcontextprotocol/server-sequential-thinking"]
+startup_timeout_sec = 30
+
+[features]
+multi_agent = true
+
+[profiles.strict]
+approval_policy = "on-request"
+sandbox_mode = "read-only"
+web_search = "cached"
+
+[profiles.yolo]
+approval_policy = "never"
+sandbox_mode = "workspace-write"
+web_search = "live"
+
+[agents]
+max_threads = 4
+max_depth = 1
+
+[agents.explorer]
+description = "Read-only codebase explorer. Use before proposing any changes."
+config_file = "agents/explorer.toml"
+
+[agents.reviewer]
+description = "Security and correctness reviewer. Always run on financial logic and auth code."
+config_file = "agents/reviewer.toml"
+
+[agents.docs_researcher]
+description = "Verifies Claude API, FastAPI, Next.js docs before implementation."
+config_file = "agents/docs-researcher.toml"
